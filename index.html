@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF6EC">
+  <meta name="description" content="Língua Viva: um jogo leve para aprender normas da língua portuguesa do Brasil com lições curtas, exemplos e exercícios para todas as idades.">
+  <title>Língua Viva — Português para toda gente</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8C41 24 20 50 20 67a30 30 0 0060 0C80 50 59 24 50 8Z' fill='%23F4B740'/%3E%3Ccircle cx='40' cy='64' r='4' fill='%2317233B'/%3E%3Ccircle cx='60' cy='64' r='4' fill='%2317233B'/%3E%3Cpath d='M40 76q10 9 20 0' stroke='%2317233B' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Língua Viva">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand" data-action="home" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>Língua Viva</strong><small>Português para toda gente</small></span>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-nav="home"><span data-icon="path"></span>Trilha</button>
+        <button class="nav-item" data-nav="library"><span data-icon="book"></span>Biblioteca</button>
+        <button class="nav-item" data-nav="profile"><span data-icon="pulse"></span>Meu ritmo</button>
+      </nav>
+      <div id="daily-card" class="daily-card"></div>
+      <p class="side-note">Sem corações.<br>Sem pressa.<br><strong>No seu ritmo.</strong></p>
+    </aside>
+
+    <div class="mobile-top">
+      <div class="brand" data-action="home" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <strong>Língua Viva</strong>
+      </div>
+      <div id="mobile-streak" class="pill pill-flame"></div>
+    </div>
+
+    <main id="conteudo" class="main" tabindex="-1"></main>
+
+    <nav class="bottom-nav" aria-label="Navegação">
+      <button class="bottom-item active" data-nav="home"><span data-icon="path"></span>Trilha</button>
+      <button class="bottom-item" data-nav="library"><span data-icon="book"></span>Biblioteca</button>
+      <button class="bottom-item" data-nav="profile"><span data-icon="pulse"></span>Meu ritmo</button>
+    </nav>
+  </div>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-body">
+      <div class="modal-art" aria-hidden="true">🫧</div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel"></button>
+        <button class="btn btn-primary" id="modal-ok"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="content/00-core.js"></script>
+  <script src="content/01-pontuacao.js"></script>
+  <script src="content/02-verbos.js"></script>
+  <script src="content/03-adverbios.js"></script>
+  <script src="content/04-ortografia.js"></script>
+  <script src="content/05-concordancia.js"></script>
+  <script src="content/06-crase.js"></script>
+  <script src="content/07-sintaxe.js"></script>
+  <script src="content/08-coesao.js"></script>
+  <script src="content/09-variacao.js"></script>
+  <script src="content/10-estilo.js"></script>
+  <script src="content/12-leitura.js"></script>
+  <script src="content/13-redacao.js"></script>
+  <script src="content/11-biblioteca.js"></script>
+  <script src="content/14-arara.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
