@@ -35,102 +35,25 @@
   };
   const icon = (name, attr = 'data-icon') => `<span ${attr}>${ICONS[name] || ''}</span>`;
 
-  /* ---------- Professor Arara (personagem-guia) ---------- */
-  const ARARA = window.LV_ARARA || { identidade: {}, principios: [], gestos: [], saudacoes: {}, incentivo: {}, regrasDeOuro: [], limites: [] };
-  const ARARA_MOODS = {
-    aceno: 'Professor Arara de jaleco acenando com a mão',
-    dica: 'Professor Arara de jaleco dando uma dica, com a mão erguida',
-    comemora: 'Professor Arara comemorando com os dois braços para cima',
-    erro: 'Professor Arara com ar engraçado de surpresa, braços abertos e uma gota de suor'
+  /* ---------- Professor Agnaldo (personagem-guia) ---------- */
+  const AGNALDO = window.LV_AGNALDO || { identidade: {}, principios: [], gestos: [], saudacoes: {}, incentivo: {}, regrasDeOuro: [], limites: [] };
+  const AGNALDO_MOODS = {
+    aceno: 'Professor Agnaldo Ligeiro acenando com a mão',
+    dica: 'Professor Agnaldo Ligeiro dando uma dica, com o dedo erguido',
+    comemora: 'Professor Agnaldo Ligeiro comemorando com o punho erguido',
+    erro: 'Professor Agnaldo Ligeiro surpreso, com as mãos no rosto'
   };
-  function araraSvg(mood = 'dica', cls = '') {
-    const m = ARARA_MOODS[mood] ? mood : 'dica';
-    return `<svg class="arara arara--${m} ${cls}" viewBox="0 0 220 244" role="img" aria-label="${ARARA_MOODS[m]}">
-      <ellipse cx="110" cy="240" rx="56" ry="6.5" fill="#17233B" opacity=".13"/>
-      <g class="arara-char">
-        <path d="M136 184 C 168 192 196 212 208 236 C 188 236 158 222 130 202 Z" fill="#2B63C9" stroke="#17233B" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M142 192 C 164 202 184 216 196 228" fill="none" stroke="#7FB2F5" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-        <path d="M88 190 L102 190 L100 226 L88 226 Z" fill="#3B4A66" stroke="#17233B" stroke-width="4.5" stroke-linejoin="round"/>
-        <path d="M118 190 L132 190 L132 226 L120 226 Z" fill="#3B4A66" stroke="#17233B" stroke-width="4.5" stroke-linejoin="round"/>
-        <rect x="80" y="225" width="24" height="12" rx="5.5" fill="#1E2536" stroke="#17233B" stroke-width="4"/>
-        <rect x="116" y="225" width="24" height="12" rx="5.5" fill="#1E2536" stroke="#17233B" stroke-width="4"/>
-        <path d="M110 104 C 94 104 76 108 68 116 C 60 128 58 162 54 200 L166 200 C 162 162 160 128 152 116 C 144 108 126 104 110 104 Z" fill="#FDFDFB" stroke="#17233B" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M93 106 L110 136 L127 106 Z" fill="#DCEAF5" stroke="#17233B" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M104 109 L116 109 L113 117 L107 117 Z" fill="#D9482B" stroke="#17233B" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M107 117 L113 117 L115 128 L110 135 L105 128 Z" fill="#D9482B" stroke="#17233B" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M92 105 L110 136 L96 155 L82 120 Z" fill="#FFFFFF" stroke="#17233B" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M128 105 L110 136 L124 155 L138 120 Z" fill="#FFFFFF" stroke="#17233B" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M110 137 C 111 158 110 180 109 200" fill="none" stroke="#17233B" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="116" cy="156" r="3.4" fill="#CBD7E2" stroke="#17233B" stroke-width="2.4"/>
-        <circle cx="116" cy="174" r="3.4" fill="#CBD7E2" stroke="#17233B" stroke-width="2.4"/>
-        <circle cx="116" cy="191" r="3.4" fill="#CBD7E2" stroke="#17233B" stroke-width="2.4"/>
-        <rect x="81" y="148" width="4.5" height="18" rx="2.2" fill="#D9482B" stroke="#17233B" stroke-width="2.4"/>
-        <rect x="88" y="146" width="4.5" height="20" rx="2.2" fill="#0E7C74" stroke="#17233B" stroke-width="2.4"/>
-        <rect x="74" y="158" width="26" height="22" rx="4" fill="#FDFDFB" stroke="#17233B" stroke-width="3.5"/>
-        <rect x="134" y="143" width="6" height="8" rx="2" fill="#9AA7B8" stroke="#17233B" stroke-width="2.4"/>
-        <rect x="128" y="148" width="18" height="23" rx="3" fill="#E5F5F2" stroke="#17233B" stroke-width="3"/>
-        <circle cx="137" cy="156" r="3.4" fill="#2E6FD8"/>
-        <path d="M132 163 H142 M132 167 H140" fill="none" stroke="#0E7C74" stroke-width="2.6" stroke-linecap="round"/>
-        <g class="arara-arm arara-arm-l">
-          <path d="M78 112 C 70 128 60 152 54 170 L70 178 C 78 160 88 138 92 118 Z" fill="#FDFDFB" stroke="#17233B" stroke-width="4.5" stroke-linejoin="round"/>
-          <path d="M56 164 L72 172" fill="none" stroke="#17233B" stroke-width="3.2" stroke-linecap="round"/>
-          <ellipse cx="56" cy="180" rx="10.5" ry="11.5" fill="#2B63C9" stroke="#17233B" stroke-width="4.5"/>
-          <ellipse cx="49" cy="190" rx="3.4" ry="5.6" fill="#2B63C9" stroke="#17233B" stroke-width="3" transform="rotate(14 49 190)"/>
-          <ellipse cx="56" cy="192" rx="3.4" ry="5.8" fill="#2B63C9" stroke="#17233B" stroke-width="3"/>
-          <ellipse cx="63" cy="190" rx="3.4" ry="5.6" fill="#2B63C9" stroke="#17233B" stroke-width="3" transform="rotate(-14 63 190)"/>
-        </g>
-        <g class="arara-arm arara-arm-r">
-          <path d="M142 112 C 150 130 160 152 166 170 L150 178 C 142 160 132 138 128 118 Z" fill="#FDFDFB" stroke="#17233B" stroke-width="4.5" stroke-linejoin="round"/>
-          <path d="M164 164 L148 172" fill="none" stroke="#17233B" stroke-width="3.2" stroke-linecap="round"/>
-          <ellipse cx="164" cy="180" rx="10.5" ry="11.5" fill="#2B63C9" stroke="#17233B" stroke-width="4.5"/>
-          <ellipse cx="157" cy="190" rx="3.4" ry="5.6" fill="#2B63C9" stroke="#17233B" stroke-width="3" transform="rotate(14 157 190)"/>
-          <ellipse cx="164" cy="192" rx="3.4" ry="5.8" fill="#2B63C9" stroke="#17233B" stroke-width="3"/>
-          <ellipse cx="171" cy="190" rx="3.4" ry="5.6" fill="#2B63C9" stroke="#17233B" stroke-width="3" transform="rotate(-14 171 190)"/>
-        </g>
-        <g class="arara-head">
-          <path d="M104 40 C 101 31 105 23 112 21 C 111 28 113 33 116 36 C 120 32 125 31 129 33 C 125 36 123 39 122 42 Z" fill="#2E6FD8" stroke="#17233B" stroke-width="4.5" stroke-linejoin="round"/>
-          <circle cx="110" cy="70" r="35" fill="#2E6FD8" stroke="#17233B" stroke-width="5"/>
-          <path d="M85 53 C 92 45 107 42 121 46" fill="none" stroke="#6FA8F5" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-          <ellipse cx="110" cy="78" rx="24" ry="21" fill="#FFF6E6"/>
-          <path d="M84 72 q-6 2 -9 6 M86 82 q-6 2 -9 6 M136 72 q6 2 9 6 M134 82 q6 2 9 6" fill="none" stroke="#17233B" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
-          <ellipse cx="91" cy="88" rx="5" ry="3" fill="#F59E0B" opacity=".55"/>
-          <ellipse cx="129" cy="88" rx="5" ry="3" fill="#F59E0B" opacity=".55"/>
-          <path class="arara-tongue" d="M105 98 Q110 112 115 98 Z" fill="#E8664A" stroke="#17233B" stroke-width="2.5" stroke-linejoin="round"/>
-          <g class="arara-beak">
-            <path d="M100 83 C 105 79 115 79 120 83 C 120 94 115 104 110 108 C 105 104 100 94 100 83 Z" fill="#20263A" stroke="#17233B" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M104 85 C 107 83 111 83 114 84" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".4"/>
-          </g>
-          <g class="arara-eyes-open">
-            <circle cx="96" cy="68" r="4.8" fill="#17233B"/><circle cx="97.5" cy="66.3" r="1.7" fill="#fff"/>
-            <circle cx="124" cy="68" r="4.8" fill="#17233B"/><circle cx="125.5" cy="66.3" r="1.7" fill="#fff"/>
-          </g>
-          <g class="arara-eyes-side">
-            <circle cx="98" cy="69" r="4.5" fill="#17233B"/><circle cx="99.5" cy="67.4" r="1.6" fill="#fff"/>
-            <circle cx="126" cy="69" r="4.5" fill="#17233B"/><circle cx="127.5" cy="67.4" r="1.6" fill="#fff"/>
-          </g>
-          <g class="arara-eyes-happy">
-            <path d="M89 70 q7-9 14 0 M117 70 q7-9 14 0" fill="none" stroke="#17233B" stroke-width="4.2" stroke-linecap="round"/>
-          </g>
-          <g class="arara-glasses" fill="none" stroke="#0E7C74" stroke-width="4" stroke-linecap="round">
-            <circle cx="96" cy="68" r="12" fill="rgba(255,255,255,.25)"/>
-            <circle cx="124" cy="68" r="12" fill="rgba(255,255,255,.25)"/>
-            <path d="M108 66 Q110 63 112 66"/>
-            <path d="M84 66 L78 63 M136 66 L142 63"/>
-          </g>
-        </g>
-        <g class="arara-sweat">
-          <path d="M164 26 C 158 36 154 43 158 50 C 162 55 171 55 173 49 C 176 42 169 34 164 26 Z" fill="#9AD7F5" stroke="#17233B" stroke-width="3.5" stroke-linejoin="round"/>
-        </g>
-        <g class="arara-sparkles" fill="#F4B740" stroke="#17233B" stroke-width="3.5" stroke-linejoin="round">
-          <path d="M34 52 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
-          <path d="M186 32 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
-          <circle cx="24" cy="100" r="4"/>
-          <circle cx="198" cy="92" r="4"/>
-        </g>
-      </g>
-    </svg>`;
+  const AGNALDO_IMG = {
+    aceno: 'icons/agnaldo/aceno.webp',
+    dica: 'icons/agnaldo/dica.webp',
+    comemora: 'icons/agnaldo/comemora.webp',
+    erro: 'icons/agnaldo/erro.webp'
+  };
+  function agnaldoArt(mood = 'dica', cls = '') {
+    const m = AGNALDO_MOODS[mood] ? mood : 'dica';
+    return `<img class="agnaldo agnaldo--${m} ${cls}" src="${AGNALDO_IMG[m]}" alt="${AGNALDO_MOODS[m]}" width="220" height="244" decoding="async">`;
   }
-  function araraPick(bank, seed = '') {
+  function agnaldoPick(bank, seed = '') {
     if (!bank || !bank.length) return '';
     if (seed) {
       let h = 0;
@@ -139,25 +62,25 @@
     }
     return bank[Math.floor(Math.random() * bank.length)];
   }
-  function araraBubble(text) {
-    return `<div class="arara-bubble"><span class="arara-bubble-ico" aria-hidden="true">💬</span><p>${esc(text)}</p></div>`;
+  function agnaldoBubble(text) {
+    return `<div class="agnaldo-bubble"><span class="agnaldo-bubble-ico" aria-hidden="true">💬</span><p>${esc(text)}</p></div>`;
   }
-  function araraLineFor(step, ok) {
-    const inc = ARARA.incentivo || {};
+  function agnaldoLineFor(step, ok) {
+    const inc = AGNALDO.incentivo || {};
     const bank = ok ? ((step.tipo === 'escrita' && inc.escrita && inc.escrita.length ? inc.escrita : inc.acerto) || []) : ((inc.erro && (inc.erro[step.tipo] || inc.erro.geral)) || []);
-    return araraPick(bank, `${step.key || 'passo'}:${ok ? 'ok' : 'erro'}`);
+    return agnaldoPick(bank, `${step.key || 'passo'}:${ok ? 'ok' : 'erro'}`);
   }
-  function araraGreeting(done, total) {
-    const S = ARARA.saudacoes || {};
+  function agnaldoGreeting(done, total) {
+    const S = AGNALDO.saudacoes || {};
     const today = dayKey();
     const yest = dayKey(addDays(new Date(), -1));
     const last = state.lastStudy;
     const has = k => Array.isArray(S[k]) && S[k].length > 0;
-    if (total > 0 && done >= total && has('completa')) return araraPick(S.completa, 'completa:' + today);
-    if (state.stats.sessions === 0 && done === 0 && has('primeira')) return araraPick(S.primeira, 'primeira');
-    if (last && last !== today && last !== yest && has('voltou')) return araraPick(S.voltou, 'voltou:' + today);
-    if (last !== today && state.streak >= 2 && has('sequencia')) return araraPick(S.sequencia, 'sequencia:' + today + ':' + state.streak);
-    return araraPick(has('retorno') ? S.retorno : ['Oi! Vamos aprender?'], 'retorno:' + today + ':' + done);
+    if (total > 0 && done >= total && has('completa')) return agnaldoPick(S.completa, 'completa:' + today);
+    if (state.stats.sessions === 0 && done === 0 && has('primeira')) return agnaldoPick(S.primeira, 'primeira');
+    if (last && last !== today && last !== yest && has('voltou')) return agnaldoPick(S.voltou, 'voltou:' + today);
+    if (last !== today && state.streak >= 2 && has('sequencia')) return agnaldoPick(S.sequencia, 'sequencia:' + today + ':' + state.streak);
+    return agnaldoPick(has('retorno') ? S.retorno : ['Oi! Vamos aprender?'], 'retorno:' + today + ':' + done);
   }
 
   /* ---------- Estado ---------- */
@@ -208,6 +131,11 @@
       save(); renderChrome(); setView('profile'); toast('Progresso restaurado com sucesso.');
     };
     reader.readAsText(file);
+  }
+  function sobreCardHtml() {
+    const v = window.LV_VERSAO || {};
+    const data = v.atualizado ? new Date(v.atualizado + 'T12:00:00').toLocaleDateString('pt-BR') : '';
+    return `<section class="profile-card sobre-card"><h2>Sobre o Língua Viva</h2><p>Idealizado por <strong>${esc(v.idealizador || 'PV produções')}</strong>.</p><small class="muted">Versão ${esc(v.versao || '')}${data ? ` · conteúdo atualizado em ${esc(data)}` : ''}</small></section>`;
   }
   function backupCardHtml() {
     const m = backupMeta(); const last = m.at ? new Date(m.at).toLocaleDateString('pt-BR') : null;
@@ -282,9 +210,9 @@
     let hero;
     if (next) {
       const started = !!state.progress[next.id] || done > 0;
-      hero = `<div class="hero-copy"><span class="eyebrow">${done === 0 ? 'Sua primeira parada' : 'Sua próxima parada'}</span><h1>${done === 0 ? 'Aprender português pode ser leve.' : rich(next.titulo)}</h1><p>${done === 0 ? 'Lições curtinhas, exemplos do dia a dia e zero cobrança. Venha aprender no seu ritmo, uma ideia de cada vez.' : rich(next.resumo)}</p><div class="hero-meta"><span class="pill">${icon('clock')} ${next.duracao} min</span><span class="pill">${esc(next.trilhaIcone)} ${esc(next.trilhaTitulo)}</span><span class="pill">Aula ${next.numNaTrilha} de ${next.totalNaTrilha}</span></div><button class="btn btn-primary" data-action="start-lesson" data-id="${next.id}">${icon('play')} ${done === 0 ? 'Começar agora' : started ? 'Continuar aula' : 'Fazer esta aula'}</button></div><div class="hero-art">${araraSvg('aceno', 'arara-hero')}<div class="speech"><span class="speech-ico" aria-hidden="true">💬</span> ${esc(araraGreeting(done, total))}</div></div>`;
+      hero = `<div class="hero-copy"><span class="eyebrow">${done === 0 ? 'Sua primeira parada' : 'Sua próxima parada'}</span><h1>${done === 0 ? 'Aprender português pode ser leve.' : rich(next.titulo)}</h1><p>${done === 0 ? 'Lições curtinhas, exemplos do dia a dia e zero cobrança. Venha aprender no seu ritmo, uma ideia de cada vez.' : rich(next.resumo)}</p><div class="hero-meta"><span class="pill">${icon('clock')} ${next.duracao} min</span><span class="pill">${esc(next.trilhaIcone)} ${esc(next.trilhaTitulo)}</span><span class="pill">Aula ${next.numNaTrilha} de ${next.totalNaTrilha}</span></div><button class="btn btn-primary" data-action="start-lesson" data-id="${next.id}">${icon('play')} ${done === 0 ? 'Começar agora' : started ? 'Continuar aula' : 'Fazer esta aula'}</button></div><div class="hero-art">${agnaldoArt('aceno', 'agnaldo-hero')}<div class="speech"><span class="speech-ico" aria-hidden="true">💬</span> ${esc(agnaldoGreeting(done, total))}</div></div>`;
     } else {
-      hero = `<div class="hero-copy"><span class="eyebrow">Trilha completa</span><h1>Você concluiu as ${total} aulas. Que jornada!</h1><p>Seu português ficou mais afiado. Agora é hora de revisar o que vale a pena, praticar pontos fracos ou refazer uma aula com calma.</p><div class="hero-meta"><span class="pill">${icon('star')} ${fmtNum(state.xp)} XP</span><span class="pill">${icon('check')} ${done} de ${total} aulas</span></div><button class="btn btn-primary" data-action="${missed.length ? 'start-review' : 'start-lesson'}" ${missed.length ? '' : `data-id="${lessonsFlat[0].id}"`}>${icon('refresh')} ${missed.length ? 'Revisar pontos fracos' : 'Rever a primeira aula'}</button></div><div class="hero-art">${araraSvg('comemora', 'arara-hero')}<div class="speech"><span class="speech-ico" aria-hidden="true">💬</span> ${esc(araraGreeting(done, total))}</div></div>`;
+      hero = `<div class="hero-copy"><span class="eyebrow">Trilha completa</span><h1>Você concluiu as ${total} aulas. Que jornada!</h1><p>Seu português ficou mais afiado. Agora é hora de revisar o que vale a pena, praticar pontos fracos ou refazer uma aula com calma.</p><div class="hero-meta"><span class="pill">${icon('star')} ${fmtNum(state.xp)} XP</span><span class="pill">${icon('check')} ${done} de ${total} aulas</span></div><button class="btn btn-primary" data-action="${missed.length ? 'start-review' : 'start-lesson'}" ${missed.length ? '' : `data-id="${lessonsFlat[0].id}"`}>${icon('refresh')} ${missed.length ? 'Revisar pontos fracos' : 'Rever a primeira aula'}</button></div><div class="hero-art">${agnaldoArt('comemora', 'agnaldo-hero')}<div class="speech"><span class="speech-ico" aria-hidden="true">💬</span> ${esc(agnaldoGreeting(done, total))}</div></div>`;
     }
     const units = LV.trilhas.slice().sort((a, b) => a.ordem - b.ordem).map(t => {
       const its = lessonsFlat.filter(l => l.trilhaId === t.id); const d = its.filter(l => isDone(l.id)).length; const pct = its.length ? Math.round(d / its.length * 100) : 0;
@@ -312,42 +240,42 @@
   }
 
   /* ---------- Biblioteca ---------- */
-  function araraManualHtml() {
-    const id = ARARA.identidade || {};
+  function agnaldoManualHtml() {
+    const id = AGNALDO.identidade || {};
     if (!id.nome) return '';
-    const princ = (ARARA.principios || []).map(p => `<div class="guide-row"><b>${esc(p.nome)}</b><span>${rich(p.como)}<em class="arara-source">${esc(p.fonte)}</em></span></div>`).join('');
-    const gest = (ARARA.gestos || []).map(g => `<div class="guide-row"><b>${esc(g.nome)}</b><span>${rich(g.quando)} ${rich(g.psicologia)}<em class="arara-source">${esc(g.animacao)}</em></span></div>`).join('');
-    const regras = (ARARA.regrasDeOuro || []).map(r => `<li>${esc(r)}</li>`).join('');
-    const limites = (ARARA.limites || []).map(r => `<li>${esc(r)}</li>`).join('');
-    return `<section class="arara-manual" aria-labelledby="arara-manual-title">
-      <div class="arara-manual-card">
-        <div class="arara-manual-art">${araraSvg('aceno')}</div>
-        <div class="arara-manual-copy">
+    const princ = (AGNALDO.principios || []).map(p => `<div class="guide-row"><b>${esc(p.nome)}</b><span>${rich(p.como)}<em class="agnaldo-source">${esc(p.fonte)}</em></span></div>`).join('');
+    const gest = (AGNALDO.gestos || []).map(g => `<div class="guide-row"><b>${esc(g.nome)}</b><span>${rich(g.quando)} ${rich(g.psicologia)}<em class="agnaldo-source">${esc(g.animacao)}</em></span></div>`).join('');
+    const regras = (AGNALDO.regrasDeOuro || []).map(r => `<li>${esc(r)}</li>`).join('');
+    const limites = (AGNALDO.limites || []).map(r => `<li>${esc(r)}</li>`).join('');
+    return `<section class="agnaldo-manual" aria-labelledby="agnaldo-manual-title">
+      <div class="agnaldo-manual-card">
+        <div class="agnaldo-manual-art">${agnaldoArt('aceno')}</div>
+        <div class="agnaldo-manual-copy">
           <span class="eyebrow">Quem ensina com você</span>
-          <h2 id="arara-manual-title">${esc(id.nome || 'Professor Arara')}</h2>
+          <h2 id="agnaldo-manual-title">${esc(id.nome || 'Professor Agnaldo')}</h2>
           <p>${esc(id.bio || '')}</p>
-          <p class="arara-motto"><strong>${esc(id.bordao || 'Arara-ra-rá!')}</strong> ${esc(id.missao || '')}</p>
-          <p class="arara-tiny">${esc(id.aparencia || '')}</p>
+          <p class="agnaldo-motto"><strong>${esc(id.bordao || 'Agnaldo-ra-rá!')}</strong> ${esc(id.missao || '')}</p>
+          <p class="agnaldo-tiny">${esc(id.aparencia || '')}</p>
         </div>
       </div>
-      <details class="guide-card arara-method">
-        <summary><span class="guide-ico" aria-hidden="true">🧠</span><span class="guide-sum"><small>Manual do personagem</small>Como o Professor Arara usa a psicologia para ensinar sem assustar</span><span class="chev" aria-hidden="true">${icon('chevron', '')}</span></summary>
+      <details class="guide-card agnaldo-method">
+        <summary><span class="guide-ico" aria-hidden="true">🧠</span><span class="guide-sum"><small>Manual do personagem</small>Como o Professor Agnaldo usa a psicologia para ensinar sem assustar</span><span class="chev" aria-hidden="true">${icon('chevron', '')}</span></summary>
         <div class="guide-body">
           <p>${esc(id.voz || '')} Cada gesto e cada fala existem por um motivo: acolher, explicar, celebrar ou desarmar o erro. Os princípios abaixo orientam o personagem.</p>
-          <h3 class="arara-sub">Princípios que guiam as falas e os gestos</h3>
+          <h3 class="agnaldo-sub">Princípios que guiam as falas e os gestos</h3>
           ${princ}
-          <h3 class="arara-sub">Gestos e o que eles comunicam</h3>
+          <h3 class="agnaldo-sub">Gestos e o que eles comunicam</h3>
           ${gest}
-          <h3 class="arara-sub">Regras de ouro</h3>
-          <ul class="arara-rules">${regras}</ul>
-          <h3 class="arara-sub">Limites éticos</h3>
-          <ul class="arara-rules">${limites}</ul>
+          <h3 class="agnaldo-sub">Regras de ouro</h3>
+          <ul class="agnaldo-rules">${regras}</ul>
+          <h3 class="agnaldo-sub">Limites éticos</h3>
+          <ul class="agnaldo-rules">${limites}</ul>
         </div>
       </details>
     </section>`;
   }
   function libraryHtml() {
-    const guides = (BIB.guias || []).map(g => `<details class="guide-card" data-guide data-search="${esc(norm(g.titulo + ' ' + g.categoria + ' ' + (g.tags || '') + ' ' + g.descricao))}"><summary><span class="guide-ico" aria-hidden="true">${g.icone}</span><span class="guide-sum"><small>${esc(g.categoria)}</small>${esc(g.titulo)}</span><span class="chev" aria-hidden="true">${icon('chevron', '')}</span></summary><div class="guide-body"><p>${rich(g.descricao)}</p>${(g.linhas || []).map(r => `<div class="guide-row"><b>${rich(r[0])}</b><span>${rich(r[1])}</span></div>`).join('')}${g.dica ? `<div class="nota arara-nota"><span class="nota-avatar">${araraSvg('dica')}</span><div><strong><span aria-hidden="true">💬</span> Dica do Professor Arara</strong> ${rich(g.dica)}</div></div>` : ''}${g.aula ? `<div class="guide-foot">${(g.fontes || []).map(f => `<span class="source-chip">${esc(f)}</span>`).join('')}<button class="btn btn-teal btn-sm" data-action="start-lesson" data-id="${g.aula}">Praticar este tema ${icon('arrow')}</button></div>` : ''}</div></details>`).join('');
+    const guides = (BIB.guias || []).map(g => `<details class="guide-card" data-guide data-search="${esc(norm(g.titulo + ' ' + g.categoria + ' ' + (g.tags || '') + ' ' + g.descricao))}"><summary><span class="guide-ico" aria-hidden="true">${g.icone}</span><span class="guide-sum"><small>${esc(g.categoria)}</small>${esc(g.titulo)}</span><span class="chev" aria-hidden="true">${icon('chevron', '')}</span></summary><div class="guide-body"><p>${rich(g.descricao)}</p>${(g.linhas || []).map(r => `<div class="guide-row"><b>${rich(r[0])}</b><span>${rich(r[1])}</span></div>`).join('')}${g.dica ? `<div class="nota agnaldo-nota"><span class="nota-avatar">${agnaldoArt('dica')}</span><div><strong><span aria-hidden="true">💬</span> Dica do Professor Agnaldo</strong> ${rich(g.dica)}</div></div>` : ''}${g.aula ? `<div class="guide-foot">${(g.fontes || []).map(f => `<span class="source-chip">${esc(f)}</span>`).join('')}<button class="btn btn-teal btn-sm" data-action="start-lesson" data-id="${g.aula}">Praticar este tema ${icon('arrow')}</button></div>` : ''}</div></details>`).join('');
     const scholars = (BIB.estudiosos || []).map(s => `<article class="scholar-card" data-scholar data-search="${esc(norm(s.nome + ' ' + s.area + ' ' + s.contribuicao + ' ' + (s.obras || '') + ' ' + (s.paises || '')))}"><div class="scholar-init" aria-hidden="true">${esc(s.iniciais)}</div><h3>${esc(s.nome)}</h3><span class="area">${esc(s.area)}</span><p>${rich(s.contribuicao)}</p><div class="works"><b>Obras de destaque:</b> ${esc(s.obras)}</div></article>`).join('');
     const refs = (BIB.referencias || []).map(r => `<li>${esc(r)}</li>`).join('');
     return `<div class="view">
@@ -360,7 +288,7 @@
       <div class="scholars-grid" id="scholars-grid">${scholars}<div class="empty-state" id="scholars-empty" hidden><strong>Nenhum nome encontrado.</strong>Tente buscar por “gramática”, “variação” ou “coesão”.</div></div>
       <div class="section-head"><div><h2>Obras que fundamentam as aulas</h2><p>As explicações são autorais e didáticas; estas são referências centrais.</p></div></div>
       <div class="card" style="padding:20px 22px"><ul class="refs-list">${refs}</ul></div>
-      ${araraManualHtml()}
+      ${agnaldoManualHtml()}
       <div class="nota"><strong>Um recado importante:</strong> a norma-padrão é uma variedade de prestígio, não a única forma de falar português. As aulas mostram o que as gramáticas e os estudos do uso descrevem. Quando uma regra é rígida, dizemos; quando há variação aceita, avisamos. Em dúvidas de uso, consulte também um bom dicionário.</div>
     </div>`;
   }
@@ -399,8 +327,8 @@
           <section class="profile-card"><h2>Últimos 7 dias</h2><p>XP conquistado em cada dia.</p><div class="week-chart" role="img" aria-label="Gráfico de XP dos últimos sete dias">${week}</div></section>
         </div>
         <div style="display:flex;flex-direction:column;gap:18px">
-          ${backupCardHtml()}<section class="profile-card"><h2>Selos</h2><p>${earned} de ${badges.length} conquistados. Eles celebram hábitos, não competição.</p><div class="badges">${badges.map(b => `<div class="badge ${b.ok ? 'earned' : ''}"><span class="badge-ico" aria-hidden="true">${b.icone}</span><div><strong>${esc(b.titulo)}</strong><small>${esc(b.desc)}${b.ok ? ' · conquistado' : ''}</small></div></div>`).join('')}</div></section>
-          <section class="profile-card"><h2>Como cuidamos do seu ritmo</h2><p>Para aprender sem cansar.</p><ul class="care-list"><li>As aulas levam de 4 a 6 minutos e misturam explicação curta com prática.</li><li>Você não perde vidas nem é bloqueado(a) por errar. Erro aqui é pista de estudo.</li><li>Todas as aulas ficam abertas: siga a trilha ou escolha o que precisa revisar.</li><li>As questões que você erra voltam na “Revisão sob medida”.</li><li>O Professor Arara usa humor leve para transformar erro em pista, nunca em vergonha.</li><li>Seu progresso fica salvo neste aparelho. Use o backup para não perdê-lo.</li></ul><div class="danger-zone"><small>Quer começar do zero? Isso apaga aulas, XP, selos e revisões deste aparelho.</small><button class="btn-danger-ghost" data-action="reset">Zerar progresso</button></div></section>
+          ${sobreCardHtml()}${backupCardHtml()}<section class="profile-card"><h2>Selos</h2><p>${earned} de ${badges.length} conquistados. Eles celebram hábitos, não competição.</p><div class="badges">${badges.map(b => `<div class="badge ${b.ok ? 'earned' : ''}"><span class="badge-ico" aria-hidden="true">${b.icone}</span><div><strong>${esc(b.titulo)}</strong><small>${esc(b.desc)}${b.ok ? ' · conquistado' : ''}</small></div></div>`).join('')}</div></section>
+          <section class="profile-card"><h2>Como cuidamos do seu ritmo</h2><p>Para aprender sem cansar.</p><ul class="care-list"><li>As aulas levam de 4 a 6 minutos e misturam explicação curta com prática.</li><li>Você não perde vidas nem é bloqueado(a) por errar. Erro aqui é pista de estudo.</li><li>Todas as aulas ficam abertas: siga a trilha ou escolha o que precisa revisar.</li><li>As questões que você erra voltam na “Revisão sob medida”.</li><li>O Professor Agnaldo usa humor leve para transformar erro em pista, nunca em vergonha.</li><li>Seu progresso fica salvo neste aparelho. Use o backup para não perdê-lo.</li></ul><div class="danger-zone"><small>Quer começar do zero? Isso apaga aulas, XP, selos e revisões deste aparelho.</small><button class="btn-danger-ghost" data-action="reset">Zerar progresso</button></div></section>
         </div>
       </div>
     </div>`;
@@ -408,7 +336,7 @@
 
   /* ---------- Sessão de aula ---------- */
   function makeSession(lesson, type, steps) {
-    const sess = { type, lesson, steps, learnIndex: 0, skippedLearn: false, mode: type === 'lesson' && lesson.aprenda && lesson.aprenda.length ? 'learn' : 'quiz', stepIndex: 0, selected: null, checked: false, lastCorrect: false, correct: 0, results: [], orderPool: [], orderPicked: [], araraLine: null };
+    const sess = { type, lesson, steps, learnIndex: 0, skippedLearn: false, mode: type === 'lesson' && lesson.aprenda && lesson.aprenda.length ? 'learn' : 'quiz', stepIndex: 0, selected: null, checked: false, lastCorrect: false, correct: 0, results: [], orderPool: [], orderPicked: [], agnaldoLine: null };
     if (sess.mode === 'quiz' && steps[0] && steps[0].tipo === 'order') prepareOrder(steps[0], sess);
     return sess;
   }
@@ -439,7 +367,7 @@
     if (s.mode === 'learn') {
       const card = s.lesson.aprenda[s.learnIndex]; const L = s.lesson.aprenda.length; const last = s.learnIndex === L - 1;
       const exs = (card.exemplos || []).map(e => { const tom = e.tom || 'certo'; const ico = tom === 'erro' ? '✕' : tom === 'neutro' ? '•' : '✓'; return `<div class="example ${tom === 'erro' ? 'err' : tom === 'neutro' ? 'neutral' : ''}"><span class="ex-ico" aria-hidden="true">${ico}</span><div class="ex-body"><span class="ex-text">${rich(e.texto)}</span>${e.nota ? `<span class="ex-nota">${rich(e.nota)}</span>` : ''}</div></div>`; }).join('');
-      const tip = last && s.lesson.dica ? `<div class="tip-card"><div class="tip-avatar">${araraSvg('dica')}</div><div class="tip-bubble"><span class="tip-from"><span aria-hidden="true">💬</span> Dica do Professor Arara</span><p>${rich(s.lesson.dica)}</p></div></div>` : '';
+      const tip = last && s.lesson.dica ? `<div class="tip-card"><div class="tip-avatar">${agnaldoArt('dica')}</div><div class="tip-bubble"><span class="tip-from"><span aria-hidden="true">💬</span> Dica do Professor Agnaldo</span><p>${rich(s.lesson.dica)}</p></div></div>` : '';
       const fontes = last && s.lesson.fontes ? `<div class="fontes"><span>Base teórica</span>${s.lesson.fontes.map(f => `<span class="source-chip">${esc(f)}</span>`).join('')}</div>` : '';
       main.innerHTML = wrap(`<article class="learn-card" aria-labelledby="learn-title"><div class="kicker">${s.type === 'review' ? 'Revisão' : esc(s.lesson.trilhaIcone + ' ' + s.lesson.trilhaTitulo)} · Explicação ${s.learnIndex + 1} de ${L}</div><h1 id="learn-title" data-autofocus tabindex="-1">${rich(card.titulo)}</h1><p class="learn-text">${rich(card.texto)}</p><div class="examples">${exs}</div>${tip}${fontes}<div class="learn-actions"><button class="btn btn-ghost" data-action="close-lesson">Sair</button>${L > 1 && s.learnIndex === 0 ? `<button class="link-btn skip" data-action="skip-learn">Já sei, ir para a prática</button>` : ''}<button class="btn btn-primary" data-action="learn-next">${last ? 'Agora quero praticar' : 'Continuar'} ${icon('arrow')}</button></div></article>`);
       afterRender(opts.focus ? opts : { focus: 'heading' });
@@ -491,15 +419,15 @@
     const ok = s.lastCorrect; const xp = s.type === 'review' ? 5 : 10;
     if (step.tipo === 'escrita') {
       const lastW = s.stepIndex === s.steps.length - 1;
-      return `<div class="feedback ok writing-feedback" role="status"><div class="fb-head"><span class="fb-ico" aria-hidden="true">✓</span><p class="fb-title">Texto produzido! Agora compare com o modelo.</p><span class="fb-xp">+${xp} XP</span></div><div class="arara-coach ok">${araraSvg('comemora', 'arara-coach-art')}${araraBubble(s.araraLine || araraLineFor(step, true))}</div><div class="fb-text"><p>${rich(step.explicacao || '')}</p><div class="model-box"><strong>Modelo comentado</strong><p>${rich(step.exemplo || '')}</p></div><div class="checklist-box"><strong>Confira no seu texto</strong><ul class="writing-checklist">${(step.checklist || []).map(c => `<li>${rich(c)}</li>`).join('')}</ul></div><p class="privacy-note">Compare com calma. Se quiser melhorar, refaça a aula depois — reler e reescrever faz parte de escrever bem.</p></div><div class="fb-actions"><button class="btn btn-primary" data-action="next-step">${lastW ? 'Ver resultado' : 'Continuar'} ${icon('arrow')}</button></div></div>`;
+      return `<div class="feedback ok writing-feedback" role="status"><div class="fb-head"><span class="fb-ico" aria-hidden="true">✓</span><p class="fb-title">Texto produzido! Agora compare com o modelo.</p><span class="fb-xp">+${xp} XP</span></div><div class="agnaldo-coach ok">${agnaldoArt('comemora', 'agnaldo-coach-art')}${agnaldoBubble(s.agnaldoLine || agnaldoLineFor(step, true))}</div><div class="fb-text"><p>${rich(step.explicacao || '')}</p><div class="model-box"><strong>Modelo comentado</strong><p>${rich(step.exemplo || '')}</p></div><div class="checklist-box"><strong>Confira no seu texto</strong><ul class="writing-checklist">${(step.checklist || []).map(c => `<li>${rich(c)}</li>`).join('')}</ul></div><p class="privacy-note">Compare com calma. Se quiser melhorar, refaça a aula depois — reler e reescrever faz parte de escrever bem.</p></div><div class="fb-actions"><button class="btn btn-primary" data-action="next-step">${lastW ? 'Ver resultado' : 'Continuar'} ${icon('arrow')}</button></div></div>`;
     }
     let extra = '';
     if (!ok && step.tipo === 'order') extra = `<div class="fb-correct">Ordem correta: ${esc(step.resposta.join(' '))}</div>`;
     if (!ok && step.tipo === 'judge') extra = `<div class="fb-correct">Resposta correta: ${step.correta ? 'Certo' : 'Errado'}.</div>`;
     if (!ok && (step.tipo === 'choice' || step.tipo === 'cloze')) extra = `<div class="fb-correct">Resposta correta: ${esc(step.opcoes[step.correta])}</div>`;
     const last = s.stepIndex === s.steps.length - 1;
-    const line = s.araraLine || araraLineFor(step, ok);
-    return `<div class="feedback ${ok ? 'ok' : 'err'}" role="status"><div class="fb-head"><span class="fb-ico" aria-hidden="true">${ok ? '✓' : '↺'}</span><p class="fb-title">${ok ? 'Isso! Mandou bem.' : 'Quase! O Professor Arara traz a pista.'}</p>${ok ? `<span class="fb-xp">+${xp} XP</span>` : ''}</div><div class="arara-coach ${ok ? 'ok' : 'err'}">${araraSvg(ok ? 'comemora' : 'erro', 'arara-coach-art')}${araraBubble(line)}</div><div class="fb-text"><p>${rich(step.explicacao)}</p>${extra}</div><div class="fb-actions"><button class="btn btn-primary" data-action="next-step">${last ? 'Ver resultado' : 'Continuar'} ${icon('arrow')}</button></div></div>`;
+    const line = s.agnaldoLine || agnaldoLineFor(step, ok);
+    return `<div class="feedback ${ok ? 'ok' : 'err'}" role="status"><div class="fb-head"><span class="fb-ico" aria-hidden="true">${ok ? '✓' : '↺'}</span><p class="fb-title">${ok ? 'Isso! Mandou bem.' : 'Quase! O Professor Agnaldo traz a pista.'}</p>${ok ? `<span class="fb-xp">+${xp} XP</span>` : ''}</div><div class="agnaldo-coach ${ok ? 'ok' : 'err'}">${agnaldoArt(ok ? 'comemora' : 'erro', 'agnaldo-coach-art')}${agnaldoBubble(line)}</div><div class="fb-text"><p>${rich(step.explicacao)}</p>${extra}</div><div class="fb-actions"><button class="btn btn-primary" data-action="next-step">${last ? 'Ver resultado' : 'Continuar'} ${icon('arrow')}</button></div></div>`;
   }
   function prepareOrder(step, s) {
     s.orderPool = shuffle(step.resposta.map((text, i) => ({ id: 'r' + i, text, isSentence: text.length > 24 })).concat((step.extras || []).map((text, i) => ({ id: 'e' + i, text, isSentence: text.length > 24 }))));
@@ -508,7 +436,7 @@
   function nextStep() {
     const s = session; if (!s || !s.checked) return;
     if (s.stepIndex + 1 >= s.steps.length) { finishSession(); return; }
-    s.stepIndex++; s.checked = false; s.selected = null; s.lastCorrect = false; s.orderPicked = []; s.araraLine = null;
+    s.stepIndex++; s.checked = false; s.selected = null; s.lastCorrect = false; s.orderPicked = []; s.agnaldoLine = null;
     const step = s.steps[s.stepIndex]; if (step.tipo === 'order') prepareOrder(step, s);
     render({ focus: 'question' }); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -520,7 +448,7 @@
       ok = pickedTexts.length === step.resposta.length && pickedTexts.every((t, i) => t === step.resposta[i]);
       s.selected = pickedTexts.join(' ');
     } else { s.selected = value; ok = value === step.correta; }
-    s.checked = true; s.lastCorrect = ok; s.araraLine = araraLineFor(step, ok);
+    s.checked = true; s.lastCorrect = ok; s.agnaldoLine = agnaldoLineFor(step, ok);
     if (ok) s.correct++;
     s.results.push({ key: step.key, ok: ok, lessonId: step.lessonId, stepIndex: step.stepIndex });
     render({ focus: 'feedback' });
@@ -530,7 +458,7 @@
     const step = s.steps[s.stepIndex]; if (step.tipo !== 'escrita') return;
     const area = $('#writing-area'); const text = (area ? area.value : '').trim(); const min = step.minPalavras || 30;
     if (countWords(text) < min) { toast(`Escreva pelo menos ${min} palavras para comparar com o modelo.`); return; }
-    s.selected = text; s.checked = true; s.lastCorrect = true; s.araraLine = araraLineFor(step, true); s.correct++;
+    s.selected = text; s.checked = true; s.lastCorrect = true; s.agnaldoLine = agnaldoLineFor(step, true); s.correct++;
     s.results.push({ key: step.key, ok: true, lessonId: step.lessonId, stepIndex: step.stepIndex });
     render({ focus: 'feedback' });
   }
@@ -573,7 +501,7 @@
     const again = isReview ? (r.missedCount ? `<button class="btn btn-ghost" data-action="start-review">${icon('refresh')} Revisar de novo</button>` : '') : `<button class="btn btn-ghost" data-action="start-lesson" data-id="${r.lesson.id}">${icon('refresh')} Refazer aula</button>`;
     const take = !isReview && r.lesson.dica ? `<div class="result-take"><strong>Para levar para a vida</strong><p>${rich(r.lesson.dica)}</p></div>` : isReview ? `<div class="result-take"><strong>Como funcionou</strong><p>As questões certas saíram da revisão. As que ainda escaparam continuam guardadas para a próxima.</p></div>` : '';
     const elapsed = state.stats.sessions;
-    return `<div class="view"><div class="result-wrap"><section class="result-card" aria-labelledby="result-title"><div class="confetti" id="confetti" aria-hidden="true"></div><div class="result-hero">${araraSvg(r.pct === 100 ? 'comemora' : r.pct >= 60 ? 'aceno' : 'dica', 'arara-result')}<div class="score">${r.pct}%<small>aproveitamento nesta sessão</small></div></div><span class="eyebrow">${isReview ? 'Revisão concluída' : 'Aula concluída'} · ${isReview ? `${r.total} questões` : `${esc(r.lesson.trilhaIcone)} ${esc(r.lesson.trilhaTitulo)}`}</span><h1 id="result-title" tabindex="-1" data-autofocus>${title}</h1><p>${msg}</p><div class="result-stats"><div class="rs-item"><strong>${r.correct}/${r.total}</strong><small>${hasWriting ? 'etapas concluídas' : 'acertos'}</small></div><div class="rs-item"><strong>+${r.gained}</strong><small>XP nesta sessão</small></div><div class="rs-item"><strong>${state.streak}</strong><small>${state.streak === 1 ? 'dia de sequência' : 'dias de sequência'}</small></div></div>${take}<div class="result-actions"><button class="btn btn-primary" ${nextAction}>${icon('arrow')} ${nextLabel}</button></div><div class="result-secondary"><button class="btn btn-ghost btn-sm" data-nav="home">Voltar ao início</button>${again}${r.missedCount && !isReview ? `<button class="btn btn-ghost btn-sm" data-action="start-review">${icon('refresh')} Revisar erros (${r.missedCount})</button>` : ''}</div><p class="muted" style="font-size:.78rem;margin:18px 0 0">Sessão ${elapsed} concluída. Sem cobrança: volte quando quiser.</p></section></div></div>`;
+    return `<div class="view"><div class="result-wrap"><section class="result-card" aria-labelledby="result-title"><div class="confetti" id="confetti" aria-hidden="true"></div><div class="result-hero">${agnaldoArt(r.pct === 100 ? 'comemora' : r.pct >= 60 ? 'aceno' : 'dica', 'agnaldo-result')}<div class="score">${r.pct}%<small>aproveitamento nesta sessão</small></div></div><span class="eyebrow">${isReview ? 'Revisão concluída' : 'Aula concluída'} · ${isReview ? `${r.total} questões` : `${esc(r.lesson.trilhaIcone)} ${esc(r.lesson.trilhaTitulo)}`}</span><h1 id="result-title" tabindex="-1" data-autofocus>${title}</h1><p>${msg}</p><div class="result-stats"><div class="rs-item"><strong>${r.correct}/${r.total}</strong><small>${hasWriting ? 'etapas concluídas' : 'acertos'}</small></div><div class="rs-item"><strong>+${r.gained}</strong><small>XP nesta sessão</small></div><div class="rs-item"><strong>${state.streak}</strong><small>${state.streak === 1 ? 'dia de sequência' : 'dias de sequência'}</small></div></div>${take}<div class="result-actions"><button class="btn btn-primary" ${nextAction}>${icon('arrow')} ${nextLabel}</button></div><div class="result-secondary"><button class="btn btn-ghost btn-sm" data-nav="home">Voltar ao início</button>${again}${r.missedCount && !isReview ? `<button class="btn btn-ghost btn-sm" data-action="start-review">${icon('refresh')} Revisar erros (${r.missedCount})</button>` : ''}</div><p class="muted" style="font-size:.78rem;margin:18px 0 0">Sessão ${elapsed} concluída. Sem cobrança: volte quando quiser.</p></section></div></div>`;
   }
   function fireConfetti() {
     const box = $('#confetti'); if (!box) return; if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

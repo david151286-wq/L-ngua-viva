@@ -1,6 +1,6 @@
 /* Língua Viva — service worker: funcionamento offline e atualizações.
    Ao alterar qualquer arquivo do app, aumente APP_VERSION para publicar a atualização. */
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v6';
 const CACHE = `lingua-viva-${APP_VERSION}`;
 const ASSETS = [
   './',
@@ -28,7 +28,15 @@ const ASSETS = [
   './content/11-biblioteca.js',
   './content/12-leitura.js',
   './content/13-redacao.js',
-  './content/14-arara.js'
+  './content/14-agnaldo.js',
+  './content/15-concursos.js',
+  './content/16-expansao.js',
+  './content/versao.js',
+  './content/loader.js',
+  './icons/agnaldo/aceno.webp',
+  './icons/agnaldo/dica.webp',
+  './icons/agnaldo/comemora.webp',
+  './icons/agnaldo/erro.webp'
 ];
 
 self.addEventListener('install', event => {
@@ -54,6 +62,12 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Conteúdo em JSON: busca na rede primeiro, para receber atualizações; sem rede, usa a cópia salva
+  if (url.pathname.endsWith('.json')) {
+    event.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
 
   // Navegação: entrega o app mesmo sem internet
   if (req.mode === 'navigate') {

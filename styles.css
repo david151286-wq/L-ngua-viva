@@ -96,8 +96,8 @@ a{color:var(--teal-dark)}
 .hero .btn-primary{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #C58F22}
 .hero .btn-primary:hover{background:#FFC655}
 .hero-art{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;min-height:286px}
-.arara{width:min(210px,100%);height:auto;overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.16));display:block}
-.arara-hero{width:min(200px,100%);animation:bob 4.4s ease-in-out infinite}
+.agnaldo{width:min(210px,100%);height:auto;overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.16));display:block}
+.agnaldo-hero{width:min(200px,100%);animation:bob 4.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
 .speech{position:absolute;left:50%;right:auto;top:0;width:max-content;max-width:min(238px,100%);background:#FFFDF8;color:var(--ink);font-weight:800;font-size:.82rem;padding:10px 15px;border-radius:18px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateX(-50%) rotate(-1.2deg);line-height:1.35;text-align:center}
 .speech:after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#FFFDF8;transform:translateX(-50%) rotate(45deg);border-radius:0 0 5px 0;z-index:-1}
@@ -168,7 +168,7 @@ a{color:var(--teal-dark)}
 .ex-nota{display:block;color:var(--muted);font-size:.86rem;margin-top:3px;line-height:1.45}
 .tip-card{display:flex;gap:12px;align-items:flex-end;background:var(--gold-soft);border:1px dashed #E5C67B;border-radius:20px;padding:14px 16px 14px 14px;margin-top:18px}
 .tip-avatar{flex:none;width:86px}
-.tip-avatar .arara{width:86px;filter:none}
+.tip-avatar .agnaldo{width:86px;filter:none}
 .tip-bubble{position:relative;flex:1;min-width:0;background:#FFFDF8;border:1.5px solid #E9D9B4;border-radius:18px 18px 18px 4px;padding:10px 14px;box-shadow:var(--shadow-sm)}
 .tip-from{display:flex;align-items:center;gap:5px;font-family:var(--font-display);font-size:.98rem;font-weight:700;margin-bottom:2px;color:var(--ink)}
 .tip-bubble p{margin:0;font-size:.93rem;color:var(--ink-2)}
@@ -248,7 +248,7 @@ a{color:var(--teal-dark)}
 .result-card{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow);position:relative;overflow:hidden;outline:none}
 .result-card:before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--gold),var(--primary),var(--teal))}
 .result-hero{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin-bottom:18px;flex-wrap:wrap}
-.result-hero .arara{width:140px;flex:none;filter:none}
+.result-hero .agnaldo{width:140px;flex:none;filter:none}
 .result-hero .score{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,3.5rem);line-height:1;color:var(--ink)}
 .result-hero .score small{display:block;font-family:var(--font-body);font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-top:4px}
 .result-card h1{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:10px;outline:none}
@@ -365,61 +365,41 @@ a{color:var(--teal-dark)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;padding:11px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* Professor Arara — personagem-guia */
-.arara .arara-eyes-happy,.arara .arara-eyes-side,.arara .arara-sweat,.arara .arara-sparkles{display:none}
-.arara-char{transform-box:view-box;transform-origin:110px 210px}
-.arara-head{transform-box:view-box;transform-origin:110px 100px;transition:transform .25s ease}
-.arara-beak{transform-box:view-box;transform-origin:110px 88px}
-.arara-arm{transform-box:view-box;transition:transform .25s ease}
-.arara-arm-l{transform-origin:78px 114px}
-.arara-arm-r{transform-origin:140px 114px}
-.arara--dica .arara-head{transform:rotate(2.5deg)}
-.arara--dica .arara-arm-r{transform:rotate(-145deg)}
-.arara--aceno .arara-arm-r{transform:rotate(-142deg);animation:araraWave 1s ease-in-out infinite alternate}
-.arara--comemora .arara-arm-r{transform:rotate(-150deg)}
-.arara--comemora .arara-arm-l{transform:rotate(150deg)}
-.arara--comemora .arara-eyes-open{display:none}
-.arara--comemora .arara-eyes-happy{display:block}
-.arara--comemora .arara-beak{transform:translateY(-4px)}
-.arara--comemora .arara-sparkles{display:block;transform-box:view-box;transform-origin:110px 100px;animation:araraTwinkle .9s ease-in-out infinite alternate}
-.arara--erro .arara-arm-l{transform:rotate(30deg)}
-.arara--erro .arara-arm-r{transform:rotate(-30deg)}
-.arara--erro .arara-head{transform:rotate(-5deg)}
-.arara--erro .arara-eyes-open{display:none}
-.arara--erro .arara-eyes-side{display:block}
-.arara--erro .arara-sweat{display:block;animation:araraDrop 1.1s ease-in-out infinite}
-.arara--erro .arara-beak{transform:translateY(-3px)}
-.arara--erro .arara-char{animation:araraWiggle .7s ease-in-out 2}
-@keyframes araraWave{from{transform:rotate(-132deg)}to{transform:rotate(-152deg)}}
-@keyframes araraWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
-@keyframes araraDrop{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(3px);opacity:.75}}
-@keyframes araraTwinkle{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.05)}}
-.arara-bubble{position:relative;display:flex;gap:8px;align-items:flex-start;background:#FFFDF8;border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;box-shadow:var(--shadow-sm);flex:1;min-width:0}
-.arara-bubble-ico{font-size:1.05rem;line-height:1.35;flex:none}
-.arara-bubble p{margin:0;font-size:.93rem;font-weight:700;line-height:1.45;color:var(--ink)}
-.arara-coach{display:flex;align-items:flex-end;gap:10px;margin:6px 0 10px}
-.arara-coach-art{width:78px;flex:none;filter:none}
-.arara-coach.ok .arara-bubble{border-color:#B7E0C8;background:#fff}
-.arara-coach.err .arara-bubble{border-color:#F4C9BC;background:#fff}
-.arara-nota{display:flex;gap:11px;align-items:flex-start}
+/* Professor Agnaldo Ligeiro — personagem-guia (imagem de pose) */
+.agnaldo{display:block;height:auto;max-width:100%}
+.agnaldo-hero,.agnaldo--aceno{animation:none}
+.agnaldo-hero{animation:bob 4.4s ease-in-out infinite}
+.agnaldo--erro{animation:agnaldoWiggle .7s ease-in-out 2}
+.agnaldo--comemora{animation:agnaldoHop .9s ease-in-out infinite alternate}
+@keyframes agnaldoWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+@keyframes agnaldoHop{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.agnaldo,.agnaldo-hero{animation:none!important}}
+.agnaldo-bubble{position:relative;display:flex;gap:8px;align-items:flex-start;background:#FFFDF8;border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;box-shadow:var(--shadow-sm);flex:1;min-width:0}
+.agnaldo-bubble-ico{font-size:1.05rem;line-height:1.35;flex:none}
+.agnaldo-bubble p{margin:0;font-size:.93rem;font-weight:700;line-height:1.45;color:var(--ink)}
+.agnaldo-coach{display:flex;align-items:flex-end;gap:10px;margin:6px 0 10px}
+.agnaldo-coach-art{width:78px;flex:none;filter:none}
+.agnaldo-coach.ok .agnaldo-bubble{border-color:#B7E0C8;background:#fff}
+.agnaldo-coach.err .agnaldo-bubble{border-color:#F4C9BC;background:#fff}
+.agnaldo-nota{display:flex;gap:11px;align-items:flex-start}
 .nota-avatar{flex:none;width:50px}
-.nota-avatar .arara{width:50px;filter:none}
-.arara-manual{margin-top:34px;display:flex;flex-direction:column;gap:14px}
-.arara-manual-card{display:flex;gap:clamp(14px,3vw,26px);align-items:center;background:linear-gradient(120deg,#17304A,#225B58);color:#fff;border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 34px rgba(23,48,74,.2)}
-.arara-manual-art{flex:none;width:132px}
-.arara-manual-art .arara{width:132px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
-.arara-manual-copy .eyebrow{color:#FFD98A}
-.arara-manual-copy h2{color:#fff;margin:0 0 8px}
-.arara-manual-copy p{color:#D9E7EC;margin:0 0 8px;font-size:.95rem;max-width:760px}
-.arara-manual-copy .arara-motto{color:#fff;background:rgba(255,255,255,.1);border-radius:14px;padding:9px 13px;font-size:.93rem}
-.arara-manual-copy .arara-motto strong{color:#FFD98A;font-family:var(--font-display)}
-.arara-manual-copy .arara-tiny{font-size:.8rem;color:#B9CDD5;margin:0}
-.arara-method{margin-top:0}
-.arara-source{display:block;font-style:normal;font-size:.78rem;color:var(--muted);margin-top:3px}
-.arara-sub{font-family:var(--font-display);font-size:1.02rem;margin:20px 0 6px;color:var(--ink)}
-.arara-rules{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px}
-.arara-rules li{position:relative;padding-left:18px;font-size:.88rem;color:var(--ink-2);line-height:1.45}
-.arara-rules li:before{content:"✓";position:absolute;left:0;font-weight:900;color:var(--teal-dark)}
+.nota-avatar .agnaldo{width:50px;filter:none}
+.agnaldo-manual{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.agnaldo-manual-card{display:flex;gap:clamp(14px,3vw,26px);align-items:center;background:linear-gradient(120deg,#17304A,#225B58);color:#fff;border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 34px rgba(23,48,74,.2)}
+.agnaldo-manual-art{flex:none;width:132px}
+.agnaldo-manual-art .agnaldo{width:132px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.agnaldo-manual-copy .eyebrow{color:#FFD98A}
+.agnaldo-manual-copy h2{color:#fff;margin:0 0 8px}
+.agnaldo-manual-copy p{color:#D9E7EC;margin:0 0 8px;font-size:.95rem;max-width:760px}
+.agnaldo-manual-copy .agnaldo-motto{color:#fff;background:rgba(255,255,255,.1);border-radius:14px;padding:9px 13px;font-size:.93rem}
+.agnaldo-manual-copy .agnaldo-motto strong{color:#FFD98A;font-family:var(--font-display)}
+.agnaldo-manual-copy .agnaldo-tiny{font-size:.8rem;color:#B9CDD5;margin:0}
+.agnaldo-method{margin-top:0}
+.agnaldo-source{display:block;font-style:normal;font-size:.78rem;color:var(--muted);margin-top:3px}
+.agnaldo-sub{font-family:var(--font-display);font-size:1.02rem;margin:20px 0 6px;color:var(--ink)}
+.agnaldo-rules{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px}
+.agnaldo-rules li{position:relative;padding-left:18px;font-size:.88rem;color:var(--ink-2);line-height:1.45}
+.agnaldo-rules li:before{content:"✓";position:absolute;left:0;font-weight:900;color:var(--teal-dark)}
 
 /* Responsive */
 @media (max-width:1120px){
@@ -447,7 +427,7 @@ a{color:var(--teal-dark)}
 @media (max-width:720px){
   .hero{grid-template-columns:1fr;padding:24px 20px;border-radius:26px}
   .hero-art{min-height:132px;height:132px;justify-content:flex-start;margin-top:0;position:relative}
-  .hero-art .arara{width:130px;position:absolute;left:4px;bottom:-10px;right:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
+  .hero-art .agnaldo{width:130px;position:absolute;left:4px;bottom:-10px;right:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
   .speech{top:30px;left:140px;right:auto;font-size:.78rem;max-width:168px;padding:9px 12px;transform:rotate(-2deg)}
   .hero-copy{padding-bottom:0}
   .hero p{font-size:.96rem}
@@ -474,14 +454,14 @@ a{color:var(--teal-dark)}
   .fb-actions .btn{width:100%}
   .writing-actions .btn{width:100%}
   .writing-area{min-height:220px}
-  .arara-coach-art{width:64px}
+  .agnaldo-coach-art{width:64px}
   .tip-avatar{width:68px}
-  .tip-avatar .arara{width:68px}
-  .arara-manual-card{flex-direction:column;text-align:center;align-items:center}
-  .arara-manual-art{width:112px}
-  .arara-manual-art .arara{width:112px}
-  .arara-manual-copy p{margin-left:auto;margin-right:auto}
-  .arara-rules{grid-template-columns:1fr}
+  .tip-avatar .agnaldo{width:68px}
+  .agnaldo-manual-card{flex-direction:column;text-align:center;align-items:center}
+  .agnaldo-manual-art{width:112px}
+  .agnaldo-manual-art .agnaldo{width:112px}
+  .agnaldo-manual-copy p{margin-left:auto;margin-right:auto}
+  .agnaldo-rules{grid-template-columns:1fr}
   .lesson-top{gap:10px;margin-bottom:16px}
   .learn-card,.quiz-card{border-radius:24px;padding:20px 17px}
   .result-card{border-radius:26px;padding:24px 18px}
