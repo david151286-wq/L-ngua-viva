@@ -47,7 +47,11 @@ a{color:var(--teal-dark)}
 .daily-card .link-btn{font-size:.82rem;align-self:flex-start;color:var(--ink);font-weight:800}
 .side-note{font-size:.8rem;color:var(--muted);margin:0;padding:0 6px;line-height:1.5}
 .side-note strong{color:var(--ink)}
-.mobile-top{display:none}
+.mobile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;padding:12px clamp(18px,3vw,36px);background:#FFFDF9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.mobile-top .brand{padding:0;flex:none}
+.mobile-top .brand-mark{width:36px;height:36px}
+.mobile-top .brand strong{font-size:1.15rem}
+.mobile-top .install-btn{margin-left:auto}
 .bottom-nav{display:none}
 .main{padding:34px clamp(20px,4vw,52px) 64px;max-width:1240px;width:100%;margin:0 auto;outline:none}
 .view{animation:viewIn .32s ease both}
@@ -476,3 +480,8 @@ a{color:var(--teal-dark)}
 /* Backup do progresso */
 .backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
 .backup-card small{display:block;line-height:1.5}
+
+/* Botão "Instalar app" */
+.install-btn[hidden]{display:none!important}
+.install-btn--compact{padding:8px 14px;font-size:.9rem;white-space:nowrap}
+.install-btn--side{width:100%;margin:12px 0}

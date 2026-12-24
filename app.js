@@ -627,6 +627,37 @@
     navigator.storage.persist().then(g => { persistGranted = !!g; if (view === 'profile') render(); }).catch(() => {});
   }
   setView('home', { keepScroll: true });
+  /* ---------- Botão "Instalar app" (topo da página) ---------- */
+  (function () {
+    const botoes = () => document.querySelectorAll('.install-btn');
+    const mostrar = v => botoes().forEach(b => { b.hidden = !v; });
+    const jaInstalado = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    let convite = null; // evento nativo (Chrome, Edge, Android)
+    if (jaInstalado()) { mostrar(false); return; }
+    mostrar(true);
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; });
+    window.addEventListener('appinstalled', () => { convite = null; mostrar(false); toast('App instalado! Ele já está na sua tela inicial.'); });
+    document.addEventListener('click', async e => {
+      const b = e.target.closest && e.target.closest('.install-btn');
+      if (!b) return;
+      if (convite) {
+        convite.prompt();
+        const r = await convite.userChoice.catch(() => null);
+        convite = null;
+        if (r && r.outcome === 'accepted') mostrar(false);
+        return;
+      }
+      askDialog({
+        title: 'Instalar o Língua Viva',
+        text: ios
+          ? 'No iPhone, toque em Compartilhar (o quadrado com seta) e depois em “Adicionar à Tela de Início”.'
+          : 'No menu do navegador (⋮ ou ícone de instalação na barra de endereço), escolha “Instalar app” ou “Adicionar à tela inicial”.',
+        ok: 'Entendi', cancel: 'Fechar', art: '📲'
+      });
+    });
+  })();
+
   /* ---------- Funcionamento offline e atualizações ---------- */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     let reloading = false;

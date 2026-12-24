@@ -1,6 +1,6 @@
 /* Língua Viva — service worker: funcionamento offline e atualizações.
    Ao alterar qualquer arquivo do app, aumente APP_VERSION para publicar a atualização. */
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 const CACHE = `lingua-viva-${APP_VERSION}`;
 const ASSETS = [
   './',
