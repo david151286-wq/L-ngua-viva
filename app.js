@@ -214,14 +214,42 @@
     } else {
       hero = `<div class="hero-copy"><span class="eyebrow">Trilha completa</span><h1>Você concluiu as ${total} aulas. Que jornada!</h1><p>Seu português ficou mais afiado. Agora é hora de revisar o que vale a pena, praticar pontos fracos ou refazer uma aula com calma.</p><div class="hero-meta"><span class="pill">${icon('star')} ${fmtNum(state.xp)} XP</span><span class="pill">${icon('check')} ${done} de ${total} aulas</span></div><button class="btn btn-primary" data-action="${missed.length ? 'start-review' : 'start-lesson'}" ${missed.length ? '' : `data-id="${lessonsFlat[0].id}"`}>${icon('refresh')} ${missed.length ? 'Revisar pontos fracos' : 'Rever a primeira aula'}</button></div><div class="hero-art">${agnaldoArt('comemora', 'agnaldo-hero')}<div class="speech"><span class="speech-ico" aria-hidden="true">💬</span> ${esc(agnaldoGreeting(done, total))}</div></div>`;
     }
-    const units = LV.trilhas.slice().sort((a, b) => a.ordem - b.ordem).map(t => {
-      const its = lessonsFlat.filter(l => l.trilhaId === t.id); const d = its.filter(l => isDone(l.id)).length; const pct = its.length ? Math.round(d / its.length * 100) : 0;
-      const rows = its.map(l => {
-        const p = state.progress[l.id]; const current = next && next.id === l.id; const doneL = isDone(l.id);
-        return `<button class="lesson-row ${doneL ? 'done' : ''} ${current ? 'current' : ''}" data-action="start-lesson" data-id="${l.id}"><span class="lesson-num" aria-hidden="true">${doneL ? '✓' : l.numNaTrilha}</span><span class="lesson-info"><strong>${rich(l.titulo)}${current ? '<span class="current-tag">próxima</span>' : ''}</strong><small>${l.duracao} min · ${esc(l.nivel)}${doneL ? ` · melhor: ${p.melhor}%` : ''}</small></span><span class="lesson-go" aria-hidden="true">${doneL ? 'Refazer' : '→'}</span></button>`;
+    /* Caminho em zigue-zague: cada aula é um degrau; a próxima fica em destaque. */
+    const XS = [50, 72, 50, 28];           // posições horizontais (%) dos degraus
+    const NO = 68, PASSO = 108, TOPO = 84;  // tamanho do degrau e espaçamento vertical (px)
+    const caminho = LV.trilhas.slice().sort((a, b) => a.ordem - b.ordem).map(t => {
+      const its = lessonsFlat.filter(l => l.trilhaId === t.id);
+      const d = its.filter(l => isDone(l.id)).length;
+      const H = TOPO * 2 + Math.max(0, its.length - 1) * PASSO;
+      const pts = its.map((l, i) => ({ x: XS[i % XS.length], y: TOPO + i * PASSO, l }));
+      let trechos = '';
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], meio = (a.y + b.y) / 2;
+        trechos += `<path class="${isDone(a.l.id) ? 'feito' : 'falta'}" d="M ${a.x} ${a.y} C ${a.x} ${meio}, ${b.x} ${meio}, ${b.x} ${b.y}"/>`;
+      }
+      const nos = pts.map(({ x, y, l }) => {
+        const feito = isDone(l.id); const atual = next && next.id === l.id;
+        const estado = feito ? 'feito' : atual ? 'atual' : 'livre';
+        const lado = x > 50 ? 'esq' : 'dir';
+        const dur = l.duracao ? `${l.duracao} min` : 'aula';
+        return `<button class="no ${estado} ${lado}" style="left:${x}%;top:${y - NO / 2}px" data-action="start-lesson" data-id="${l.id}" aria-label="${esc(l.titulo)}${feito ? ', concluída' : atual ? ', próxima aula' : ''}">
+          <span class="no-disc" aria-hidden="true">${feito ? icon('check') : esc(l.numNaTrilha)}</span>
+          ${atual ? '<span class="no-tag">Comece aqui</span>' : ''}
+          <span class="no-label"><strong>${rich(l.titulo)}</strong><small>${feito ? 'Concluída' : esc(dur)}</small></span>
+        </button>`;
       }).join('');
-      return `<section class="unit-card" style="--cor:${t.cor};--cor-suave:${t.corSuave}" aria-labelledby="unit-${t.id}"><div class="unit-head"><div class="unit-ico" aria-hidden="true">${t.icone}</div><div><h3 id="unit-${t.id}">${esc(t.ordem)}. ${esc(t.titulo)}</h3><p>${esc(t.descricao)}</p></div></div><div class="unit-progress"><div class="unit-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso em ${esc(t.titulo)}"><span style="width:${pct}%"></span></div><small>${d}/${its.length} aulas</small></div><div class="lesson-list">${rows}</div></section>`;
+      const atualIdx = pts.findIndex(p => next && next.id === p.l.id);
+      const guia = (atualIdx >= 0 && next && next.trilhaId === t.id)
+        ? `<span class="caminho-guia ${pts[atualIdx].x > 50 ? 'g-esq' : 'g-dir'}" style="top:${pts[atualIdx].y - 34}px">${agnaldoArt('dica', '')}</span>` : '';
+      return `<section class="unidade" style="--cor:${t.cor};--cor-suave:${t.corSuave}" aria-labelledby="unit-${t.id}">
+        <header class="trilha-banner"><span class="tb-ico" aria-hidden="true">${t.icone}</span><div><small>Unidade ${esc(t.ordem)}</small><h3 id="unit-${t.id}">${esc(t.titulo)}</h3><p>${esc(t.subtitulo || t.descricao || '')}</p></div><span class="tb-pct">${d}/${its.length}</span></header>
+        <div class="caminho" style="height:${H}px">
+          <svg class="caminho-linhas" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${trechos}</svg>
+          ${nos}${guia}
+        </div>
+      </section>`;
     }).join('');
+    const units = `<div class="caminho-wrap">${caminho}</div>`;
     const review = missed.length ? `<div class="review-banner"><div class="rb-left"><span class="rb-ico" aria-hidden="true">🎯</span><div><strong>Revisão sob medida</strong><span>${missed.length} ${missed.length === 1 ? 'questão que você errou' : 'questões que você errou'} ${missed.length === 1 ? 'está' : 'estão'} esperando uma segunda chance.</span></div></div><button class="btn btn-teal btn-sm" data-action="start-review">Revisar agora</button></div>` : '';
     return `<div class="view">
       <header class="greeting"><div><h1>${hello}! <span aria-hidden="true">👋</span></h1><p>${esc(dateTxt)} · Que bom te ver por aqui.</p></div><span class="pill pill-flame">${icon('flame')} ${state.streak} ${state.streak === 1 ? 'dia' : 'dias'} de sequência</span></header>
@@ -234,7 +262,7 @@
       ${review}
       ${backupBannerHtml()}
       <div class="section-head"><div><h2>Sua trilha</h2><p>${done === 0 ? 'Comece pela primeira. As aulas ficam abertas para você escolher seu caminho.' : 'Escolha uma aula livremente. A sugestão é seguir a ordem das setas.'}</p></div><span class="pill">${icon('book')} ${done}/${total} aulas</span></div>
-      <div class="trilhas-grid">${units}</div>
+      ${units}
       <p class="muted" style="font-size:.82rem;margin-top:22px;text-align:center">Feito para aprender com calma. Seu progresso fica salvo neste aparelho.</p>
     </div>`;
   }
